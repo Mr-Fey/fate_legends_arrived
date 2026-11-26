@@ -1,13 +1,13 @@
 import disnake 
 import logging
 from typing import List
-from db.models import User, Character
+from db.models import User, Servant
 
 
 _log = logging.getLogger(__name__)
 
 
-def member_characters(
+def member_servants(
     inter: disnake.AppCmdInter, 
     input: str, 
     user: User, 
@@ -15,26 +15,26 @@ def member_characters(
     try:
         return [
             c.name
-            for c in user.characters_slots
+            for c in user.servants_slots
             if c.name
             and input.casefold() in c.name.casefold()
         ]
     except Exception as e:
-        _log.error(f"Member Characters Autocomplete error: {e}")
+        _log.error(f"Member Servants Autocomplete error: {e}")
         return []
 
 
-def characters(
+def servants(
     inter: disnake.AppCmdInter, 
     input: str, 
-    characters: List[Character], 
+    servants: List[Servant],
 ) -> list: 
     try: 
         return [
             c.name 
-            for c in characters
+            for c in servants
             if input.casefold() in c.name.casefold()
         ]
     except Exception as e:
-        _log.error(f"Characters Autocomplete error: {e}")
+        _log.error(f"Servants Autocomplete error: {e}")
         return []

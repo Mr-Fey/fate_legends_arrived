@@ -2,7 +2,7 @@ import disnake
 from bot import Bot
 from disnake.ext import commands
 
-from utils.imgen import characters_image_generate
+from utils.imgen import servants_image_generate
 from utils.injections import (
     Callback,
     callback_data_injection,
@@ -33,7 +33,7 @@ class BackToProfileListener(commands.Cog):
             )
 
         user = await self.bot.db.get_user(inter.author.id)
-        banner = await characters_image_generate(user.characters, user.banner_id)
+        banner = await servants_image_generate(user.servants, user.banner_id)
         yens = await self.bot.client.get_user_balance(inter.guild_id, user.id)
         await inter.edit_original_message(
             file=banner,

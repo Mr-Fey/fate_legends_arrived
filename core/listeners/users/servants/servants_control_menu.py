@@ -2,24 +2,24 @@ import disnake
 from bot import Bot
 from disnake.ext import commands
 
-from utils.imgen import characters_image_generate
+from utils.imgen import servants_image_generate
 from utils.injections import (
     Callback,
     callback_data_injection,
     custom_id_check,
 )
 from utils.localization import translate
-from utils.templates import character_control_template
+from utils.templates import servant_control_template
 
 
-class CharacterControlMenuListener(commands.Cog):
+class ServantControlMenuListener(commands.Cog):
     def __init__(self, bot: Bot) -> None:
         self.bot = bot
 
     @commands.Cog.listener(name="on_button_click")
-    @custom_id_check("characters_control")
+    @custom_id_check("servants_control")
     @callback_data_injection()
-    async def characters_control_menu_listener(
+    async def servants_control_menu_listener(
         self,
         inter: disnake.MessageInteraction,
         callback: Callback,
@@ -33,14 +33,14 @@ class CharacterControlMenuListener(commands.Cog):
             )
 
         user = await self.bot.db.get_user(inter.author.id)
-        banner = await characters_image_generate(user.characters, user.banner_id)
+        banner = await servants_image_generate(user.servants, user.banner_id)
 
         await inter.edit_original_message(
             file=banner,
-            components=character_control_template(user, locale=inter.locale),
+            components=servant_control_template(user, locale=inter.locale),
             flags=disnake.MessageFlags(is_components_v2=True),
         )
 
 
 def setup(bot: Bot) -> None:
-    bot.add_cog(CharacterControlMenuListener(bot))
+    bot.add_cog(ServantControlMenuListener(bot))

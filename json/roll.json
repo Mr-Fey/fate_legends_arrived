@@ -19,50 +19,50 @@
         "name": "Лансер",
         "description": "Вам выпал Лансер",
         "chance": 0.08,
-        "type": "character",
-        "character_name": "Lancer"
+        "type": "servant",
+        "servant_name": "Lancer"
       },
       "rider": {
         "name": "Райдер",
         "description": "Вам выпал Райдер",
         "chance": 0.08,
-        "type": "character",
-        "character_name": "Rider"
+        "type": "servant",
+        "servant_name": "Rider"
       },
       "caster": {
         "name": "Кастер",
         "description": "Вам выпал Кастер",
         "chance": 0.09,
-        "type": "character",
-        "character_name": "Caster"
+        "type": "servant",
+        "servant_name": "Caster"
       },
       "assassin": {
         "name": "Ассасин",
         "description": "Вам выпал Ассасин",
         "chance": 0.09,
-        "type": "character",
-        "character_name": "Assassin"
+        "type": "servant",
+        "servant_name": "Assassin"
       },
       "berserker": {
         "name": "Берсеркер",
         "description": "Вам выпал Берсеркер",
         "chance": 0.06,
-        "type": "character",
-        "character_name": "Berserker"
+        "type": "servant",
+        "servant_name": "Berserker"
       },
       "archer": {
         "name": "Арчер",
         "description": "Вам выпал Арчер",
         "chance": 0.05,
-        "type": "character",
-        "character_name": "Archer"
+        "type": "servant",
+        "servant_name": "Archer"
       },
       "saber": {
         "name": "Сейбер",
         "description": "Вам выпал Сейбер",
         "chance": 0.03,
-        "type": "character",
-        "character_name": "Saber"
+        "type": "servant",
+        "servant_name": "Saber"
       },
       "4quartz": {
         "name": "RСК",
@@ -102,43 +102,43 @@
         "name": "Pretender",
         "description": "Вам выпал Pretender",
         "chance": 0.11,
-        "type": "character",
-        "character_name": "Pretender"
+        "type": "servant",
+        "servant_name": "Pretender"
       },
       "foreigner": {
         "name": "Foreigner",
         "description": "Вам выпал Foreigner",
         "chance": 0.10,
-        "type": "character",
-        "character_name": "Foreigner"
+        "type": "servant",
+        "servant_name": "Foreigner"
       },
       "shielder": {
         "name": "Shielder",
         "description": "Вам выпал Shielder",
         "chance": 0.10,
-        "type": "character",
-        "character_name": "Shielder"
+        "type": "servant",
+        "servant_name": "Shielder"
       },
       "alter_ego": {
         "name": "Alter Ego",
         "description": "Вам выпал Alter Ego",
         "chance": 0.08,
-        "type": "character",
-        "character_name": "Alter Ego"
+        "type": "servant",
+        "servant_name": "Alter Ego"
       },
       "ruler": {
         "name": "Ruler",
         "description": "Вам выпал Ruler",
         "chance": 0.05,
-        "type": "character",
-        "character_name": "Ruler"
+        "type": "servant",
+        "servant_name": "Ruler"
       },
       "avenger": {
         "name": "Avenger",
         "description": "Вам выпал Avenger",
         "chance": 0.05,
-        "type": "character",
-        "character_name": "Avenger"
+        "type": "servant",
+        "servant_name": "Avenger"
       }
     }
   }, 
@@ -156,71 +156,71 @@
         "name": "Гранд Сейбер",
         "description": "Вам выпал Гранд Сейбер",
         "chance": 0.08,
-        "type": "character",
-        "character_name": "Grand Saber"
+        "type": "servant",
+        "servant_name": "Grand Saber"
       },
       "grand_archer": {
         "name": "Гранд Арчер",
         "description": "Вам выпал Гранд Арчер",
         "chance": 0.08,
-        "type": "character",
-        "character_name": "Grand Archer"
+        "type": "servant",
+        "servant_name": "Grand Archer"
       },
       "grand_lancer": {
         "name": "Гранд Лансер",
         "description": "Вам выпал Гранд Лансер",
         "chance": 0.08,
-        "type": "character",
-        "character_name": "Grand Lancer"
+        "type": "servant",
+        "servant_name": "Grand Lancer"
       },
       "grand_rider": {
         "name": "Гранд Райдер",
         "description": "Вам выпал Гранд Райдер",
         "chance": 0.08,
-        "type": "character",
-        "character_name": "Grand Rider"
+        "type": "servant",
+        "servant_name": "Grand Rider"
       },
       "grand_assassin": {
         "name": "Гранд Ассасин",
         "description": "Вам выпал Гранд Ассасин",
         "chance": 0.08,
-        "type": "character",
-        "character_name": "Grand Assassin"
+        "type": "servant",
+        "servant_name": "Grand Assassin"
       },
       "grand_caster": {
         "name": "Гранд Кастер",
         "description": "Вам выпал Гранд Кастер",
         "chance": 0.08,
-        "type": "character",
-        "character_name": "Grand Caster"
+        "type": "servant",
+        "servant_name": "Grand Caster"
       },
       "grand_berserker": {
         "name": "Гранд Берсеркер",
         "description": "Вам выпал Гранд Берсеркер",
         "chance": 0.08,
-        "type": "character",
-        "character_name": "Grand Berserker"
+        "type": "servant",
+        "servant_name": "Grand Berserker"
       },
       "grand_ruler": {
         "name": "Гранд Рулер",
         "description": "Вам выпал Гранд Рулер",
         "chance": 0.08,
-        "type": "character",
-        "character_name": "Grand Ruler"
+        "type": "servant",
+        "servant_name": "Grand Ruler"
       },
       "grand_avenger": {
         "name": "Гранд Эвенджер",
         "description": "Вам выпал Гранд Эвенджер",
         "chance": 0.08,
-        "type": "character",
-        "character_name": "Grand Avenger"
+        "type": "servant",
+        "servant_name": "Grand Avenger"
       },
       "grand_shielder": {
         "name": "Гранд Шилдер",
         "description": "Вам выпал Гранд Шилдер",
         "chance": 0.08,
-        "type": "character",
-        "character_name": "Grand Shielder"
+        "type": "servant",
+        "servant_name": "Grand Shielder"
       }
     }
   }

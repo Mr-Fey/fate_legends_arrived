@@ -3,7 +3,7 @@ from bot import Bot
 from disnake.ext import commands
 from disnake.i18n import Localised
 from utils.templates import (
-    edit_member_character_template, 
+    edit_member_servant_template,
     edit_member_quartz_template, 
 ) 
 
@@ -33,20 +33,20 @@ class EditMembedCog(commands.Cog):
 
     @edit_command.sub_command(
         name="servant", 
-        description=Localised("Edit member's Servant slots", key="edit_characters_command_description")
+        description=Localised("Edit member's Servant slots", key="edit_servants_command_description")
     )
     @commands.has_permissions(administrator=True)
-    async def edit_characters_command(
+    async def edit_servants_command(
         self, 
         inter: disnake.AppCmdInter, 
     ): 
         await inter.response.defer()
 
-        pre_characters = await self.bot.db.get_all_characters()
-        characters = {c.name: c.id for c in pre_characters}
+        pre_servants = await self.bot.db.get_all_servants()
+        servants = {c.name: c.id for c in pre_servants}
 
         await inter.send(
-            components=edit_member_character_template(inter.author.id, characters), 
+            components=edit_member_servant_template(inter.author.id, servants),
             flags=disnake.MessageFlags(is_components_v2=True),
         )
 

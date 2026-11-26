@@ -47,7 +47,7 @@ class InventoryPagesRollListener(commands.Cog):
             )
 
         await inter.edit_original_message(
-            components=inventory_menu_template(user, callback.character_id, inter.locale), 
+            components=inventory_menu_template(user, callback.value_id, inter.locale),
             flags=disnake.MessageFlags(is_components_v2=True), 
         )
 

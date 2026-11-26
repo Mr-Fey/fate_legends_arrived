@@ -21,8 +21,8 @@ class TopCog(commands.Cog):
         users = await self.bot.db.get_all_users()
         top = sorted(
             (
-                (user.id, sum(character.character_rating for character in user.characters_slots or []))
-                for user in users if user.characters_slots
+                (user.id, sum(servant.servant_rating for servant in user.servants_slots or []))
+                for user in users if user.servants_slots
             ),
             key=lambda x: x[1],
             reverse=True,

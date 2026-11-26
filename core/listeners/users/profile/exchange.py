@@ -3,7 +3,7 @@ from bot import Bot
 from disnake.ext import commands
 
 from utils.localization import translate
-from utils.imgen import characters_image_generate
+from utils.imgen import servants_image_generate
 from utils.templates import (
     profile_template,
     profile_exchange_menu, 
@@ -95,7 +95,7 @@ class ExchangeListener(commands.Cog):
                 ephemeral=True,
             )
 
-        quartz_type = self.types[callback.character_id]
+        quartz_type = self.types[callback.value_id]
         value = self.bot.conf.exchange_info["quartz_to_yens"][quartz_type]
         balance = await self.bot.client.get_user_balance(inter.guild_id, inter.author.id)
         user = await self.bot.db.get_user(inter.author.id)
@@ -133,7 +133,7 @@ class ExchangeListener(commands.Cog):
                 ephemeral=True,
             )
 
-        quartz_type = self.types[callback.character_id]
+        quartz_type = self.types[callback.value_id]
         exchange_info = self.bot.conf.exchange_info['quartz_to_quartz']
         value = exchange_info[quartz_type]
         
@@ -151,7 +151,7 @@ class ExchangeListener(commands.Cog):
         user = await self.bot.db.get_user(inter.author.id) 
 
         balance = await self.bot.client.update_user_balance(inter.guild_id, inter.author.id, bank=+value)
-        banner = await characters_image_generate(user.characters, user.banner_id)
+        banner = await servants_image_generate(user.servants, user.banner_id)
 
         await inter.edit_original_message(
             file=banner,  

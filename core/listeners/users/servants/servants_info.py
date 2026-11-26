@@ -8,17 +8,17 @@ from utils.injections import (
     custom_id_check,
 )
 from utils.localization import translate
-from utils.templates import character_info_template
+from utils.templates import servant_info_template
 
 
-class CharacterInfoListener(commands.Cog):
+class ServantInfoListener(commands.Cog):
     def __init__(self, bot: Bot) -> None:
         self.bot = bot
 
     @commands.Cog.listener(name="on_dropdown")
-    @custom_id_check("character_info")
+    @custom_id_check("servant_info")
     @callback_data_injection()
-    async def character_info_listener(
+    async def servant_info_listener(
         self,
         inter: disnake.MessageInteraction,
         callback: Callback,
@@ -32,11 +32,11 @@ class CharacterInfoListener(commands.Cog):
             )
 
         value = inter.values[0].split(":")
-        character_id = value[0]
-        if not character_id.isdigit():
+        servant_id = value[0]
+        if not servant_id.isdigit():
             await self.bot.log(
                 "‼‼",
-                "Character Info Error: Problem with ID",
+                "Servant Info Error: Problem with ID",
                 sep="\n",
             )
             return await inter.send(
@@ -44,13 +44,13 @@ class CharacterInfoListener(commands.Cog):
                 ephemeral=True,
             )
 
-        character = await self.bot.db.get_character_by_id(character_id)
+        servant = await self.bot.db.get_servant_by_id(servant_id)
         await inter.send(
-            components=character_info_template(character),
+            components=servant_info_template(servant),
             flags=disnake.MessageFlags(is_components_v2=True),
             ephemeral=True,
         )
 
 
 def setup(bot: Bot) -> None:
-    bot.add_cog(CharacterInfoListener(bot))
+    bot.add_cog(ServantInfoListener(bot))

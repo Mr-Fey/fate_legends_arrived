@@ -6,7 +6,7 @@ from disnake.ext import commands
 
 from utils.economy import get_money_draw
 from utils.localization import translate
-from utils.autocomplieters import member_characters
+from utils.autocomplieters import member_servants
 
 
 class DisperseCog(commands.Cog):
@@ -28,21 +28,21 @@ class DisperseCog(commands.Cog):
     ): 
         await inter.response.defer(ephemeral=user.is_inkognito)
 
-        character = [c for c in user.characters_slots if c.name.lower() == servant.strip().lower()][0]
-        await self.bot.db.update_user_character_slot(
+        servant = [c for c in user.servants_slots if c.name.lower() == servant.strip().lower()][0]
+        await self.bot.db.update_user_servant_slot(
             user_id=user.id, 
-            slot_index=character.index, 
-            character_id=None, 
+            slot_index=servant.index,
+            servant_id=None,
         )
         await self.bot.db.update_user_money(
             user_id=user.id, 
             type="quartz", #TODO пока что
-            delta=+character.price, 
+            delta=+servant.price,
         )
         await inter.send(
             translate("disperse_successfully", inter.locale).format(
-                servant=character.name,
-                price=get_money_draw(character.price, "quartz"),
+                servant=servant.name,
+                price=get_money_draw(servant.price, "quartz"),
             )
         )
 
@@ -53,7 +53,7 @@ class DisperseCog(commands.Cog):
         input: str, 
     ): 
         user = await self.bot.db.get_user(inter.author.id)
-        return member_characters(inter, input, user)
+        return member_servants(inter, input, user)
         
 
 

@@ -1,6 +1,6 @@
 import sqlalchemy as sa 
 from .base import BaseModel
-from utils.enums import CharacterRarity
+from utils.enums import ServantRarity
 from typing import Optional, TYPE_CHECKING
 
 from sqlalchemy.orm import (
@@ -11,10 +11,10 @@ from sqlalchemy.orm import (
 
 if TYPE_CHECKING: 
     from .user import User 
-    from .character import Character
+    from .servant import Servant
 
 
-class CharacterSlot(BaseModel): 
+class ServantSlot(BaseModel): 
     __table_args__ = (
         sa.UniqueConstraint("user_id", "index", name="uq_user_slot_index"),
     )
@@ -27,46 +27,46 @@ class CharacterSlot(BaseModel):
     index: Mapped[int] = mapped_column(sa.Integer(), nullable=False)  # номер слота
     image_url: Mapped[Optional[str]] = mapped_column(sa.Text(), nullable=True) #banner
 
-    character_id: Mapped[Optional[int]] = mapped_column(
-        sa.ForeignKey("characters.id", ondelete="CASCADE"),
+    servant_id: Mapped[Optional[int]] = mapped_column(
+        sa.ForeignKey("servants.id", ondelete="CASCADE"),
         nullable=True,
     )
     user_id: Mapped[int] = mapped_column(sa.ForeignKey("users.id", ondelete="CASCADE"), nullable=False)
 
     user: Mapped["User"] = relationship(
         "User",
-        back_populates="characters",
+        back_populates="servants",
         lazy="selectin",
     )
-    character: Mapped["Character"] = relationship(
-        "Character",
+    servant: Mapped["Servant"] = relationship(
+        "Servant",
         lazy="joined",
     )
 
     @property
     def name(self) -> str: 
-        return self.character.name
+        return self.servant.name
     
     @property 
-    def rarity(self) -> CharacterRarity: 
-        return self.character.rarity 
+    def rarity(self) -> ServantRarity: 
+        return self.servant.rarity 
     
     @property 
     def description(self) -> str: 
-        return self.character.description
+        return self.servant.description
     
     @property 
     def full_description(self) -> str: 
-        return self.character.full_description
+        return self.servant.full_description
 
     @property 
     def icon(self) -> str: 
-        return self.character.icon
+        return self.servant.icon
 
     @property 
-    def character_rating(self) -> float: 
-        return self.character.character_rating
+    def servant_rating(self) -> float: 
+        return self.servant.servant_rating
         
     @property 
     def price(self) -> float: 
-        return self.character.price
+        return self.servant.price

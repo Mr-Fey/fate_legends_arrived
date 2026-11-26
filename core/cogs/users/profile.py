@@ -5,7 +5,7 @@ from db.models import User
 from disnake.ext import commands
 from disnake.i18n import Localised
 
-from utils.imgen import characters_image_generate
+from utils.imgen import servants_image_generate
 from utils.localization import translate
 from utils.templates import profile_template
 
@@ -38,7 +38,7 @@ class ProfileCog(commands.Cog):
                 ephemeral=True,
             )
 
-        banner = await characters_image_generate(profile_user.characters, profile_user.banner_id)
+        banner = await servants_image_generate(profile_user.servants, profile_user.banner_id)
         yens = await self.bot.client.get_user_balance(inter.guild_id, profile_user.id)
 
         await inter.send(

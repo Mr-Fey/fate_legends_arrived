@@ -13,7 +13,7 @@ from utils.imgen import _total_banners
 from utils.localization import translate
 
 from ._general import (
-    character_info_select, 
+    servant_info_select,
     back_to_profile_button, 
 )
 
@@ -59,16 +59,16 @@ def profile_template(
             ui.Separator(),
             ui.MediaGallery(
                 MediaGalleryItem(
-                    media="attachment://characters_banner.png",
+                    media="attachment://servants_banner.png",
                 )
             ),
-            *([character_info_select(user)]) if user.len_characters else (),
+            *([servant_info_select(user)]) if user.len_servants else (),
             ui.Separator(),
             *([ui.ActionRow(
                 ui.Button(
                     label="Управление слугами",
                     style=ButtonStyle.primary,
-                    custom_id=f"characters_control:{user.id}",
+                    custom_id=f"servants_control:{user.id}",
                 ),
                 ui.Button(
                     label="Редактор профиля",

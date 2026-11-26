@@ -81,14 +81,14 @@ class EditProfile(commands.Cog):
         container = inter.message.components[0]
         gallery = [c for c in container.children if isinstance(c, disnake.MediaGallery)][0]
         message_id = int(gallery.items[0].description)
-        banner = disnake.File(_backgrounds_path / f"background_{callback.character_id}.png", "background.png")
+        banner = disnake.File(_backgrounds_path / f"background_{callback.value_id}.png", "background.png")
 
         await inter.edit_original_response(
             file=banner, 
             components=profile_banner_choice_template(
                 callback.author_id,
                 message_id,
-                callback.character_id,
+                callback.value_id,
             ),
             flags=disnake.MessageFlags(is_components_v2=True, ephemeral=True),
         )
@@ -105,11 +105,11 @@ class EditProfile(commands.Cog):
         gallery = [c for c in container.children if isinstance(c, disnake.MediaGallery)][0]
         message_id = int(gallery.items[0].description)
 
-        banner = disnake.File(_backgrounds_path / f"background_{callback.character_id}.png", "background.png")
+        banner = disnake.File(_backgrounds_path / f"background_{callback.value_id}.png", "background.png")
 
         user = await self.bot.db.update_user_profile_data(
             user_id=callback.author_id,
-            banner_id=callback.character_id, 
+            banner_id=callback.value_id,
         )
 
         try: 

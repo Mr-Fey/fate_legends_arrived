@@ -2,9 +2,9 @@ from .base import BaseModel
 
 from .user import User 
 from .item import Item 
-from .character import Character 
+from .servant import Servant
 
-from .character_slot import CharacterSlot
+from .servant_slot import ServantSlot
 from .inventory_slot import InventorySlot
 
 
@@ -13,8 +13,8 @@ __all__ = (
 
     "User", 
     "Item", 
-    "Character", 
+    "Servant",
 
-    "CharacterSlot", 
+    "ServantSlot",
     "InventorySlot", 
 )

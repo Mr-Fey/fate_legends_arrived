@@ -5,7 +5,7 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 
 if TYPE_CHECKING: 
-    from .character_slot import CharacterSlot
+    from .servant_slot import ServantSlot
     from .inventory_slot import InventorySlot
 
 
@@ -22,8 +22,8 @@ class User(BaseModel):
     negative_quartz: Mapped[float] = mapped_column(sa.Float(), default=0, nullable=False)
     gold_quartz: Mapped[float] = mapped_column(sa.Float(), default=0, nullable=False)
 
-    characters: Mapped[List["CharacterSlot"]] = relationship(
-        "CharacterSlot", 
+    servants: Mapped[List["ServantSlot"]] = relationship(
+        "ServantSlot",
         back_populates="user", 
         cascade="all, delete-orphan",
         lazy="selectin", 
@@ -36,24 +36,24 @@ class User(BaseModel):
     )
 
     @property 
-    def len_character_slots(self) -> int: 
-        return len(self.characters)
+    def len_servant_slots(self) -> int:
+        return len(self.servants)
 
     @property 
-    def len_free_characters_slots(self) -> int: 
-        return len(self.free_characters_slots)
+    def len_free_servants_slots(self) -> int:
+        return len(self.free_servants_slots)
 
     @property 
-    def len_characters(self) -> int: 
-        return len(self.characters_slots)
+    def len_servants(self) -> int:
+        return len(self.servants_slots)
 
     @property 
-    def characters_slots(self) -> List["CharacterSlot"]: 
-        return [c for c in self.characters if c.character_id]
+    def servants_slots(self) -> List["ServantSlot"]:
+        return [c for c in self.servants if c.servant_id]
     
     @property
-    def free_characters_slots(self) -> List["CharacterSlot"]: 
-        return [c for c in self.characters if not c.character_id]
+    def free_servants_slots(self) -> List["ServantSlot"]:
+        return [c for c in self.servants if not c.servant_id]
     
     @property
     def len_inventory_slots(self) -> int: 

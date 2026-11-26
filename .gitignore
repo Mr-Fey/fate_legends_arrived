@@ -175,7 +175,7 @@ test.py
 db.db
 docker/docker-compose.yaml
 utils/json/conf.json
-utils/json/characters.json
+utils/json/servants.json
 utils/json/conf.json
 utils/json/shop_messages.json
 utils/json/shop_messages.json

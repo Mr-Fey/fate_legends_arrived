@@ -27,10 +27,10 @@
 	
     "edit_member_not_full_info": "Вы должны заполнить все графы для продолжения!!",
 	
-    "edit_characters_command_description": "Изменить слоты Слуг участника", 
-    "edit_member_character_complited": "Слуги участника были обновлены.",
-    "edit_member_character_notify": "Ваши слуги изменены: теперь {servant} занимает {slot_index} слот", 
-    "edit_member_character_name": "никто не",
+    "edit_servants_command_description": "Изменить слоты Слуг участника",
+    "edit_member_servant_complited": "Слуги участника были обновлены.",
+    "edit_member_servant_notify": "Ваши слуги изменены: теперь {servant} занимает {slot_index} слот",
+    "edit_member_servant_name": "никто не",
 
 	"no_items_in_inventory": "Чота нету тут🤨... у тебя похоже нет денег!",
     "user_inventory_page": "Страница: {page}",
@@ -51,8 +51,8 @@
     "expired_error": "Время на взаимодействие исчерпано!",
 	"same_id_per_send_error": "Вы не можете передавать самому себе!",
 	"not_from_author_interaction_error": "Это взаимодействие было вызвано не вами!",
-	"no_free_characters_slots_error": "У вас недостаточно свободных слотов для слуги!", 
-	"no_free_characters_slots_for_sell_error": "У вас должен быть минимум 1 слот для рассеивания Слуги!",
+	"no_free_servants_slots_error": "У вас недостаточно свободных слотов для слуги!",
+	"no_free_servants_slots_for_sell_error": "У вас должен быть минимум 1 слот для рассеивания Слуги!",
 	"not_enough_quartz_error": "Недостаточно кварца для призыва Слуги!", 
 
     "banner": "Баннер:", 

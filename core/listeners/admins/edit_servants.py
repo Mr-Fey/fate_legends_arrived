@@ -4,7 +4,7 @@ from bot import Bot
 from disnake.ext import commands
 
 from collections import defaultdict
-from utils.templates import edit_member_character_template 
+from utils.templates import edit_member_servant_template 
 from utils.localization import translate
 from utils.injections import (
     Callback,
@@ -13,15 +13,15 @@ from utils.injections import (
 )
 
 
-class editMemberCharacterListener(commands.Cog):
+class editMemberServantListener(commands.Cog):
     def __init__(self, bot: Bot) -> None:
         self.bot = bot
         self.data = defaultdict(dict)
 
     @commands.Cog.listener(name="on_dropdown")
-    @custom_id_check("edit_member_character_user")
+    @custom_id_check("edit_member_servant_user")
     @callback_data_injection()
-    async def edit_member_character_user(
+    async def edit_member_servant_user(
         self, 
         inter: disnake.MessageInteraction, 
         callback: Callback,
@@ -36,9 +36,9 @@ class editMemberCharacterListener(commands.Cog):
         self.data[str(inter.message.id)]["user_id"] = inter.values[0] 
 
     @commands.Cog.listener(name="on_dropdown")
-    @custom_id_check("edit_member_character_id")
+    @custom_id_check("edit_member_servant_id")
     @callback_data_injection()
-    async def edit_member_character_id(
+    async def edit_member_servant_id(
         self, 
         inter: disnake.MessageInteraction, 
         callback: Callback, 
@@ -51,12 +51,12 @@ class editMemberCharacterListener(commands.Cog):
                 ephemeral=True,
             )
 
-        self.data[str(inter.message.id)]['character_id'] = int(inter.values[0])
+        self.data[str(inter.message.id)]['servant_id'] = int(inter.values[0])
 
     @commands.Cog.listener(name="on_dropdown")
-    @custom_id_check("edit_member_character_slot_index")
+    @custom_id_check("edit_member_servant_slot_index")
     @callback_data_injection()
-    async def edit_member_character_slot_index(
+    async def edit_member_servant_slot_index(
         self, 
         inter: disnake.MessageInteraction, 
         callback: Callback, 
@@ -72,8 +72,8 @@ class editMemberCharacterListener(commands.Cog):
 
 
     @commands.Cog.listener(name="on_button_click")
-    @custom_id_check("edit_member_character_confirm")
-    async def edit_member_character_confirm(
+    @custom_id_check("edit_member_servant_confirm")
+    async def edit_member_servant_confirm(
         self, 
         inter: disnake.MessageInteraction, 
         callback: Callback, 
@@ -88,38 +88,38 @@ class editMemberCharacterListener(commands.Cog):
 
         data = self.data[str(inter.message.id)]
         user_id = data.get('user_id')
-        character_id = data.get('character_id')
+        servant_id = data.get('servant_id')
         slot_index = data.get('slot_index')
-        character_name = translate("edit_member_character_name", inter.locale)
+        servant_name = translate("edit_member_servant_name", inter.locale)
         image_url = None
 
-        pre_characters = await self.bot.db.get_all_characters()
-        characters = {c.name: c.id for c in pre_characters}
+        pre_servants = await self.bot.db.get_all_servants()
+        servants = {c.name: c.id for c in pre_servants}
 
-        if any(i is None for i in [user_id, character_id, slot_index]): 
+        if any(i is None for i in [user_id, servant_id, slot_index]): 
             return await inter.send(
                 translate("edit_member_not_full_info", inter.locale), 
                 ephemeral=True, 
             )
 
-        if character_id != 0: 
-            character = await self.bot.db.get_character_by_id(character_id)
-            character_name = character.name
-            image_url = random.choice(character.banners) if len(character.banners) > 0 else character.banners[0]
+        if servant_id != 0: 
+            servant = await self.bot.db.get_servant_by_id(servant_id)
+            servant_name = servant.name
+            image_url = random.choice(servant.banners) if len(servant.banners) > 0 else servant.banners[0]
 
-        await self.bot.db.update_user_character_slot(
+        await self.bot.db.update_user_servant_slot(
             user_id=user_id, 
             slot_index=slot_index, 
-            character_id=character_id, 
+            servant_id=servant_id, 
             image_url=image_url, 
         )
 
         await inter.send(
-            translate("edit_member_character_complited", inter.locale), 
+            translate("edit_member_servant_complited", inter.locale), 
             ephemeral=True,
         )
         await inter.message.edit(
-            components=edit_member_character_template(inter.author.id, characters), 
+            components=edit_member_servant_template(inter.author.id, servants), 
             flags=disnake.MessageFlags(is_components_v2=True)
         )
 
@@ -128,13 +128,13 @@ class editMemberCharacterListener(commands.Cog):
         user = await self.bot.fetch_user(user_id)
         await user.send(
             translate(
-                "edit_member_character_notify",
+                "edit_member_servant_notify",
                 inter.locale,
-                servant=character_name, 
+                servant=servant_name, 
                 slot_index=slot_index + 1,
             )
         )
 
 
 def setup(bot: Bot) -> None: 
-    bot.add_cog(editMemberCharacterListener(bot))
+    bot.add_cog(editMemberServantListener(bot))

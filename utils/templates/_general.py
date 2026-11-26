@@ -9,18 +9,18 @@ QUOTE_PATH = cwd / "json" / "quotes.txt"
 QUARTZ_TYPES_ENUMERATE = enumerate(["quartz", "negative_quartz", "gold_quartz"])
 
 
-def character_info_select(user: User) -> ui.ActionRow:
+def servant_info_select(user: User) -> ui.ActionRow:
     return ui.ActionRow(
         ui.StringSelect(
-            custom_id=f"character_info:{user.id}",
+            custom_id=f"servant_info:{user.id}",
             placeholder="Подробнее...",
             options=[
                 SelectOption(
                     label=char.name,
-                    value=f"{char.character_id}:{char.index}",
+                    value=f"{char.servant_id}:{char.index}",
                     description=f"Информация о {char.name}",
                 )
-                for char in user.characters_slots
+                for char in user.servants_slots
             ],
         )
     )

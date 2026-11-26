@@ -5,7 +5,7 @@ from disnake.ext import commands
 from datetime import datetime, timedelta, timezone
 
 from utils.localization import translate
-from utils.templates import summon_character_final_template
+from utils.templates import summon_servant_final_template
 from utils.injections import (
     Callback, 
     custom_id_check, 
@@ -13,7 +13,7 @@ from utils.injections import (
 )
 
 
-class CharacterControlListener(commands.Cog):
+class ServantControlListener(commands.Cog):
     def __init__(self, bot: Bot) -> None:
         self.bot = bot
 
@@ -26,9 +26,9 @@ class CharacterControlListener(commands.Cog):
         return timeout > timedelta(minutes=5)
 
     @commands.Cog.listener(name="on_button_click")
-    @custom_id_check("save_character")
+    @custom_id_check("save_servant")
     @callback_data_injection()
-    async def save_character(
+    async def save_servant(
         self,
         inter: disnake.MessageInteraction,
         callback: Callback, 
@@ -46,36 +46,36 @@ class CharacterControlListener(commands.Cog):
                 translate("not_from_author_interaction_error", inter.locale),
                 ephemeral=True,
             )
-        if not callback.character_id: 
+        if not callback.servant_id: 
             return await inter.send(
                 translate("unknown_error", inter.locale), 
                 ephemeral=True, 
             )
 
         user = await self.bot.db.get_user(callback.author_id)
-        if user.len_free_characters_slots < 1: 
+        if user.len_free_servants_slots < 1: 
             return await inter.send(
-                translate("no_free_characters_slots_error", inter.locale), 
+                translate("no_free_servants_slots_error", inter.locale), 
                 ephemeral=True, 
             )
 
-        character = await self.bot.db.get_character_by_id(callback.character_id)
-        image_url = random.choice(character.banners) if len(character.banners) > 0 else character.banners[0]
-        await self.bot.db.update_user_character_slot(
+        servant = await self.bot.db.get_servant_by_id(callback.servant_id)
+        image_url = random.choice(servant.banners) if len(servant.banners) > 0 else servant.banners[0]
+        await self.bot.db.update_user_servant_slot(
             user_id=user.id, 
-            slot_index=user.free_characters_slots[0].index,
-            character_id=callback.character_id, 
+            slot_index=user.free_servants_slots[0].index,
+            servant_id=callback.servant_id, 
             image_url=image_url, 
         )
         await inter.edit_original_message(
-            components=summon_character_final_template(inter.author.id, character, True), 
+            components=summon_servant_final_template(inter.author.id, servant, True), 
             flags=disnake.MessageFlags(is_components_v2=True), 
         )
 
     @commands.Cog.listener(name="on_button_click")
-    @custom_id_check("sell_character")
+    @custom_id_check("sell_servant")
     @callback_data_injection()
-    async def sell_character(
+    async def sell_servant(
         self,
         inter: disnake.MessageInteraction,
         callback: Callback, 
@@ -93,30 +93,30 @@ class CharacterControlListener(commands.Cog):
                 translate("not_from_author_interaction_error", inter.locale),
                 ephemeral=True,
             )
-        if not callback.character_id: 
+        if not callback.servant_id: 
             return await inter.send(
                 translate("unknown_error", inter.locale), 
                 ephemeral=True, 
             )
 
         user = await self.bot.db.get_user(callback.author_id)
-        if user.len_free_characters_slots < 1: 
+        if user.len_free_servants_slots < 1: 
             return await inter.send(
-                translate("no_free_characters_slots_for_sell_error", inter.locale), 
+                translate("no_free_servants_slots_for_sell_error", inter.locale), 
                 ephemeral=True, 
             )
 
-        character = await self.bot.db.get_character_by_id(callback.character_id)
+        servant = await self.bot.db.get_servant_by_id(callback.servant_id)
         await self.bot.db.update_user_money(
             user_id=user.id, 
             type="quartz", #TODO временно 
-            delta=+character.price
+            delta=+servant.price
         )
         await inter.edit_original_message(
-            components=summon_character_final_template(inter.author.id, character, False), 
+            components=summon_servant_final_template(inter.author.id, servant, False), 
             flags=disnake.MessageFlags(is_components_v2=True), 
         )
 
 
 def setup(bot: Bot) -> None:
-    bot.add_cog(CharacterControlListener(bot))
+    bot.add_cog(ServantControlListener(bot))

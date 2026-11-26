@@ -1,13 +1,13 @@
 from disnake import ButtonStyle, Color, MediaGalleryItem, ui, Locale
 
-from db.models import Character, User
+from db.models import Servant, User
 from utils.localization import translate
 from utils.types import Result
 
-from ._general import back_to_profile_button, character_info_select, quote
+from ._general import back_to_profile_button, servant_info_select, quote
 
 
-def character_control_template(
+def servant_control_template(
     user: User,
     locale: Locale = None,
 ) -> ui.UIComponent:
@@ -21,26 +21,26 @@ def character_control_template(
             ui.Separator(),
             ui.MediaGallery(
                 MediaGalleryItem(
-                    media="attachment://characters_banner.png",
+                    media="attachment://servants_banner.png",
                 )
             ),
-            *([character_info_select(user)]) if user.len_characters else (),
+            *([servant_info_select(user)]) if user.len_servants else (),
             ui.ActionRow(
                 ui.Button(
                     label="Призвать нового слугу",
                     style=ButtonStyle.primary,
-                    custom_id=f"summon_character:{user.id}",
+                    custom_id=f"summon_servant:{user.id}",
                 ),
                 ui.Button(
                     label="Рассееть слугу",
                     style=ButtonStyle.danger,
-                    custom_id=f"sell_character_menu:{user.id}",
+                    custom_id=f"sell_servant_menu:{user.id}",
                     disabled=True,
                 ),
                 ui.Button(
                     label="Прокачать слугу",
                     style=ButtonStyle.secondary,
-                    custom_id=f"upgrade_character_menu:{user.id}",
+                    custom_id=f"upgrade_servant_menu:{user.id}",
                     disabled=True,
                 ),
             ),
@@ -48,30 +48,30 @@ def character_control_template(
     ]
 
 
-def character_info_template(character: Character) -> ui.UIComponent:
+def servant_info_template(servant: Servant) -> ui.UIComponent:
     return [
         ui.Container(
             ui.Section(
-                ui.TextDisplay(f"# {character.name} {character.character_rating}♦CR"),
-                accessory=ui.Thumbnail(character.icon or "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Question_Mark.svg/960px-Question_Mark.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail")
+                ui.TextDisplay(f"# {servant.name} {servant.servant_rating}♦CR"),
+                accessory=ui.Thumbnail(servant.icon or "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Question_Mark.svg/960px-Question_Mark.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail")
             ),
             ui.Separator(),
-            ui.TextDisplay(character.full_description),
+            ui.TextDisplay(servant.full_description),
             ui.Separator(),
             ui.MediaGallery(
                 *(
                     MediaGalleryItem(
                         media=img,
                     )
-                    for img in character.banners
+                    for img in servant.banners
                 )
             ),
-            accent_colour=Color(int(character.rarity_color, 16)),
+            accent_colour=Color(int(servant.rarity_color, 16)),
         )
     ]
 
 
-def summon_character_menu_template(user: User) -> ui.UIComponent:
+def summon_servant_menu_template(user: User) -> ui.UIComponent:
     return [
         ui.Container(
             back_to_profile_button(user.id),
@@ -102,7 +102,7 @@ def summon_character_menu_template(user: User) -> ui.UIComponent:
     ]
 
 
-def summon_character_template(user: User) -> ui.UIComponent:
+def summon_servant_template(user: User) -> ui.UIComponent:
     return [
         ui.Container(
             ui.MediaGallery(
@@ -135,15 +135,15 @@ def summon_character_template(user: User) -> ui.UIComponent:
     ]
 
 
-def summon_character_result_template(
+def summon_servant_result_template(
     author_id: int,
     result: Result,
     description: str = None, 
 ) -> ui.UIComponent:
-    if result.type == "character":
-        character = result.character
-        description = character.description
-        image = character.icon
+    if result.type == "servant":
+        servant = result.servant
+        description = servant.description
+        image = servant.icon
     elif result.type == "money":
         image = "https://i0.wp.com/media4.giphy.com/media/b96PWARO1Z5YY/giphy.gif"
     elif result.type == "quartz":
@@ -164,45 +164,45 @@ def summon_character_result_template(
                         ui.Button(
                             label="Принять слугу", 
                             style=ButtonStyle.green, 
-                            custom_id=f"save_character:{author_id}:{character.id}", 
+                            custom_id=f"save_servant:{author_id}:{servant.id}", 
                         ), 
                         ui.Button(
-                            label=f"Рассеить слугу ({character.price})", 
+                            label=f"Рассеить слугу ({servant.price})", 
                             style=ButtonStyle.danger, 
-                            custom_id=f"sell_character:{author_id}:{character.id}", 
+                            custom_id=f"sell_servant:{author_id}:{servant.id}", 
                         )
                     ) 
-                ] if result.type == "character" else []
+                ] if result.type == "servant" else []
             ), 
 
             ui.ActionRow(
                 ui.Button(
                     label="Новая попытка", 
                     style=ButtonStyle.secondary, 
-                    custom_id=f"summon_character:{author_id}"
+                    custom_id=f"summon_servant:{author_id}"
                 )
             )
         )
     ]
 
 
-def summon_character_final_template(
+def summon_servant_final_template(
     author_id: int,
-    character: Character,
+    servant: Servant,
     is_saved: bool = True,
 ) -> ui.UIComponent:
     text = "сохранен" if is_saved else "рассеен"
     return [
         ui.Container(
             ui.Section(
-                ui.TextDisplay(f"## {character.name} {text}"),
-                accessory=ui.Thumbnail(character.icon)
+                ui.TextDisplay(f"## {servant.name} {text}"),
+                accessory=ui.Thumbnail(servant.icon)
             ),
             ui.ActionRow(
                 ui.Button(
                     label="Новая попытка", 
                     style=ButtonStyle.secondary, 
-                    custom_id=f"summon_character:{author_id}"
+                    custom_id=f"summon_servant:{author_id}"
                 )
             )
         )

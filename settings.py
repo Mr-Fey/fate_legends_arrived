@@ -34,8 +34,8 @@ class Conf(BaseSettings):
     shop_channels_ids: list[int]
 
     exchange_info: dict[str, dict[str, Any]]
-    character_colors: dict[str, str]
-    character_chances: dict[str, float]
+    servant_colors: dict[str, str]
+    servant_chances: dict[str, float]
     quartz_types: dict[str, str]
     quartz_emojis: dict[str, str]
 

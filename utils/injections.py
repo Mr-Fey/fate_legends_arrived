@@ -11,7 +11,7 @@ def callback_data_injection():
             callback = Callback(
                 custom_id=data[0], 
                 author_id=(int(data[1]) if len(data) > 1 else None), 
-                character_id=(int(data[2]) if len(data) > 2 else None)
+                value_id=(int(data[2]) if len(data) > 2 else None)
             )
             return await func(self, inter, callback)
         return wrapper

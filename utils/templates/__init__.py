@@ -5,17 +5,17 @@ from .profile_t import (
     profile_banner_choice_template,
 )
 from .info_t import info_template
-from .characters_t import (
-    character_control_template, 
-    character_info_template, 
-    summon_character_menu_template, 
-    summon_character_template, 
-    summon_character_result_template,
-    summon_character_final_template, 
+from .servants_t import (
+    servant_control_template,
+    servant_info_template,
+    summon_servant_menu_template,
+    summon_servant_template,
+    summon_servant_result_template,
+    summon_servant_final_template,
 )
 from .edit import (
     edit_member_quartz_template, 
-    edit_member_character_template, 
+    edit_member_servant_template,
 )
 from .inventory import (
     inventory_menu_template,
@@ -34,16 +34,16 @@ __all__ = (
 
     #edit templates
     "edit_member_quartz_template",
-    "edit_member_character_template",
+    "edit_member_servant_template",
 
     #inventory templates
     "inventory_menu_template",
 
-    #characters templates
-    "character_control_template",
-    "character_info_template", 
-    "summon_character_menu_template",
-    "summon_character_template",
-    "summon_character_result_template",
-    "summon_character_final_template", 
+    #servants templates
+    "servant_control_template",
+    "servant_info_template",
+    "summon_servant_menu_template",
+    "summon_servant_template",
+    "summon_servant_result_template",
+    "summon_servant_final_template",
 )

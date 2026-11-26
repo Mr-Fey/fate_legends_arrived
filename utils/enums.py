@@ -1,7 +1,7 @@
 from enum import Enum 
 
 
-class CharacterRarity(Enum): 
+class ServantRarity(Enum):
     common = "common" 
     notcommon = "not-common"
     grand = "grand"

@@ -5,11 +5,11 @@ import disnake
 from settings import conf
 from settings import roll_schedule
 from utils.localization import translate
-from utils.templates import summon_character_result_template, summon_character_template
+from utils.templates import summon_servant_result_template, summon_servant_template
 from utils.types import Callback, Result
 
 
-async def summon_character(
+async def summon_servant(
     self,
     inter: disnake.MessageInteraction,
     callback: Callback,
@@ -29,11 +29,11 @@ async def summon_character(
         )
 
     await inter.edit_original_message(
-        components=summon_character_template(user),
+        components=summon_servant_template(user),
         flags=disnake.MessageFlags(is_components_v2=True),
     )
 
-    character = None
+    servant = None
     roll_data = None
     for _, roll_config in roll_schedule.__dict__.items():
         if isinstance(roll_config, dict) and roll_config.get("price") == quartz_type:
@@ -54,8 +54,8 @@ async def summon_character(
 
     drop = drop_data[choice]
     
-    if drop['type'] == "character":
-        character = await self.bot.db.get_character_by_name(drop['character_name'])
+    if drop['type'] == "servant":
+        servant = await self.bot.db.get_servant_by_name(drop['servant_name'])
     elif drop['type'] == 'quartz':
         await self.bot.db.update_user_money(user_id=user.id, type=conf.quartz_types.get(drop['quartz_type'], 'quartz'), delta=drop['amount'])
     elif drop['type'] == 'money':
@@ -64,11 +64,11 @@ async def summon_character(
     result = Result(
         type=drop['type'],
         description=drop['description'],
-        character=character,
+        servant=servant,
     )
     await self.bot.db.update_user_money(user_id=user.id, type=conf.quartz_types.get(quartz_type, 'quartz'), delta=-1)
     await asyncio.sleep(4)
     await inter.edit_original_message(
-        components=summon_character_result_template(user.id, result),
+        components=summon_servant_result_template(user.id, result),
         flags=disnake.MessageFlags(is_components_v2=True),
     )

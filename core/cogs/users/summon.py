@@ -5,7 +5,7 @@ from disnake.ext import commands
 from disnake.i18n import Localised
 
 from utils.localization import translate
-from utils.templates import summon_character_menu_template
+from utils.templates import summon_servant_menu_template
 
 
 class SummonCog(commands.Cog):
@@ -24,7 +24,7 @@ class SummonCog(commands.Cog):
         await inter.response.defer(ephemeral=user.is_inkognito)
 
         await inter.send(
-            components=summon_character_menu_template(user),
+            components=summon_servant_menu_template(user),
             flags=disnake.MessageFlags(is_components_v2=True),
             ephemeral=user.is_inkognito,
         )

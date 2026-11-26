@@ -6,7 +6,7 @@ from disnake.ext import commands
 from disnake.i18n import Localised
 
 from utils.localization import translate
-from utils.autocomplieters import member_characters
+from utils.autocomplieters import member_servants
 
 
 class TransferCog(commands.Cog):
@@ -50,26 +50,26 @@ class TransferCog(commands.Cog):
             )
 
         member = await self.bot.db.create_or_get_user(id=mbr.id, quartz=1)
-        characters = [c for c in user.characters_slots if c.name.lower() == servant.lower()]
-        if not characters: 
+        servants = [c for c in user.servants_slots if c.name.lower() == servant.lower()]
+        if not servants:
             return await inter.send(translate("unknown_error", inter.locale))
         
-        character = characters[0]
+        servant = servants[0]
 
-        if member.len_free_characters_slots <= 0: 
+        if member.len_free_servants_slots <= 0:
             return await inter.send(translate("transfer_servant_no_members_slots_error", inter.locale))
 
-        free_slot = member.free_characters_slots[0]
-        await self.bot.db.update_user_character_slot(
+        free_slot = member.free_servants_slots[0]
+        await self.bot.db.update_user_servant_slot(
             user_id=member.id, 
             slot_index=free_slot.index, 
-            character_id=character.character_id, 
-            image_url=character.image_url,
+            servant_id=servant.servant_id,
+            image_url=servant.image_url,
         )
-        await self.bot.db.update_user_character_slot(
+        await self.bot.db.update_user_servant_slot(
             user_id=user.id, 
-            slot_index=character.index, 
-            character_id=None, 
+            slot_index=servant.index,
+            servant_id=None,
             image_url=None,
         )
 
@@ -77,7 +77,7 @@ class TransferCog(commands.Cog):
             translate(
                 "transfer_servant_successfully",
                 inter.locale,
-                servant=character.name,
+                servant=servant.name,
                 member=mbr.mention,
             ),
         )
@@ -85,7 +85,7 @@ class TransferCog(commands.Cog):
             translate(
                 "transfer_servant_successfully_notify",
                 inter.locale,
-                servant=character.name,
+                servant=servant.name,
                 slot_index=free_slot.index + 1,
                 member=inter.author.mention,
                 comment=comment or "-",
@@ -93,7 +93,7 @@ class TransferCog(commands.Cog):
         )
         await self.bot.log(
             "💛", 
-            f"{inter.author.mention} transferred {character.name} to {mbr.mention}"
+            f"{inter.author.mention} transferred {servant.name} to {mbr.mention}"
         )
 
     @transfer_servant.autocomplete("servant")
@@ -103,7 +103,7 @@ class TransferCog(commands.Cog):
         input: str, 
     ): 
         user = await self.bot.db.get_user(inter.author.id)
-        return member_characters(inter, input, user)
+        return member_servants(inter, input, user)
 
 def setup(bot: Bot) -> None:
     bot.add_cog(TransferCog(bot))

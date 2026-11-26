@@ -27,10 +27,10 @@
 
     "edit_member_not_full_info": "Ви повинні заповнити всі графи для продовження!!",
 	
-    "edit_characters_command_description": "Редагувати слоти Слуг учасника", 
-    "edit_member_character_complited": "Слуги учасника було оновлено",
-    "edit_member_character_notify": "Ваші слуги змінені: тепер {servant} займає {slot_index} слот", 
-    "edit_member_character_name": "ніхто не",
+    "edit_servants_command_description": "Редагувати слоти Слуг учасника",
+    "edit_member_servant_complited": "Слуги учасника було оновлено",
+    "edit_member_servant_notify": "Ваші слуги змінені: тепер {servant} займає {slot_index} слот",
+    "edit_member_servant_name": "ніхто не",
 
     "no_items_in_inventory": "А це ще що таке? Схоже ти без цурекри в гаманці...!",
     "user_inventory_page": "Сторінка: {page}",
@@ -51,8 +51,8 @@
     "expired_error": "Час на взаємодію вийшов!",
     "same_id_per_send_error": "Ви не можете передавати самому собі!",
     "not_from_author_interaction_error": "Цю взаємодію викликано не вами!",
-	"no_free_characters_slots_error": "У вас недостатньо вільних слотів для Слуги",
-	"no_free_characters_slots_for_sell_error": "У вас має бути мінімум 1 вільний слот для розвіювання Слуги!",
+	"no_free_servants_slots_error": "У вас недостатньо вільних слотів для Слуги",
+	"no_free_servants_slots_for_sell_error": "У вас має бути мінімум 1 вільний слот для розвіювання Слуги!",
     "not_enough_quartz_error": "Недостатньо кварцу для призиву Слуги!", 
 
     "banner": "Баннер:", 

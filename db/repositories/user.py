@@ -5,7 +5,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
 from settings import conf
-from db.models import CharacterSlot, InventorySlot, Item, User
+from db.models import ServantSlot, InventorySlot, Item, User
 
 
 class UserRepo:
@@ -18,7 +18,7 @@ class UserRepo:
         **kwargs
     ) -> User:
         user = User(id=id, **kwargs)
-        user.characters = [CharacterSlot(index=i) for i in range(3)]
+        user.servants = [ServantSlot(index=i) for i in range(3)]
         user.inventory = [InventorySlot(index=i) for i in range(10)]
 
         async with self.session() as session:
@@ -38,7 +38,7 @@ class UserRepo:
         stmt = (
             sa.select(User)
             .options(
-                selectinload(User.characters).joinedload(CharacterSlot.character),
+                selectinload(User.servants).joinedload(ServantSlot.servant),
             )
         )
         async with self.session() as session:
@@ -55,17 +55,17 @@ class UserRepo:
             user = await self.create_user(id=id, **kwargs)
         return user
 
-    async def update_user_character_slot(
+    async def update_user_servant_slot(
         self,
         user_id: int,
         slot_index: int,
         **kwargs,
     ) -> None:
         stmt = (
-            sa.update(CharacterSlot)
+            sa.update(ServantSlot)
             .where(
-                CharacterSlot.user_id == user_id,
-                CharacterSlot.index == slot_index,
+                ServantSlot.user_id == user_id,
+                ServantSlot.index == slot_index,
             )
             .values(**kwargs)
         )

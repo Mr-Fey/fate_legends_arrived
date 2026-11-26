@@ -27,10 +27,10 @@
 
     "edit_member_not_full_info": "You must fill all fields to continue!",
     
-    "edit_characters_command_description": "Edit member's Servant slots", 
-    "edit_member_character_complited": "Member`s Servants was updated",
-    "edit_member_character_notify": "Your Servants has been changed: now slot {slot_index} take up {servant}", 
-    "edit_member_character_name": "empty Servant",
+    "edit_servants_command_description": "Edit member's Servant slots",
+    "edit_member_servant_complited": "Member`s Servants was updated",
+    "edit_member_servant_notify": "Your Servants has been changed: now slot {slot_index} take up {servant}",
+    "edit_member_servant_name": "empty Servant",
 
     "no_items_in_inventory": "WHERE IS YOUR ITEMS? Ah~ you have no money..",
     "user_inventory_page": "Page: {page}",
@@ -51,8 +51,8 @@
     "expired_error": "The time for interaction has already expired!",
     "same_id_per_send_error": "You can't send it to yourself!",
     "not_from_author_interaction_error": "This interaction was called not from you!",
-	"no_free_characters_slots_error": "You have no free slots for Servant!",
-	"no_free_characters_slots_for_sell_error": "You need minimum 1 free slot for selling Servant!",
+	"no_free_servants_slots_error": "You have no free slots for Servant!",
+	"no_free_servants_slots_for_sell_error": "You need minimum 1 free slot for selling Servant!",
     "not_enough_quartz_error": "You don't have enough quartz to summon a Servant!", 
 
     "banner": "Banner:", 

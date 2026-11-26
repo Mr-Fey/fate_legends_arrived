@@ -1,10 +1,10 @@
 from .user import UserRepo
 from .item import ItemRepo 
-from .character import CharacterRepo 
+from .servant import ServantRepo
 
 
 __all__ = (
     "UserRepo",
     "ItemRepo",
-    "CharacterRepo",
+    "ServantRepo",
 )
