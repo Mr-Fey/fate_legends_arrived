@@ -52,7 +52,7 @@ class DisperseCog(commands.Cog):
         inter: disnake.AppCmdInter, 
         input: str, 
     ): 
-        user = await self.bot.db.get_user(inter.author.id)
+        user = await self.bot.db.create_or_get_user(id=inter.author.id)
         return member_servants(inter, input, user)
         
 

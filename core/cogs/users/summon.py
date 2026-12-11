@@ -24,7 +24,7 @@ class SummonCog(commands.Cog):
         await inter.response.defer(ephemeral=user.is_inkognito)
 
         await inter.send(
-            components=summon_servant_menu_template(user),
+            components=summon_servant_menu_template(user, inter.locale),
             flags=disnake.MessageFlags(is_components_v2=True),
             ephemeral=user.is_inkognito,
         )

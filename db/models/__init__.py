@@ -6,6 +6,10 @@ from .servant import Servant
 
 from .servant_slot import ServantSlot
 from .inventory_slot import InventorySlot
+from .character import (
+    Character,
+    CharacterAbility,
+)
 
 
 __all__ = (
@@ -17,4 +21,6 @@ __all__ = (
 
     "ServantSlot",
     "InventorySlot", 
+    "Character",
+    "CharacterAbility",
 )

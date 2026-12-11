@@ -3,6 +3,7 @@ from bot import Bot
 from disnake.ext import commands
 
 from utils.localization import translate
+from utils.economy import get_yen_balance
 from utils.imgen import servants_image_generate
 from utils.templates import (
     profile_template,
@@ -36,11 +37,11 @@ class ExchangeListener(commands.Cog):
                 ephemeral=True,
             )
 
-        user = await self.bot.db.get_user(inter.author.id)
-        yens = await self.bot.client.get_user_balance(inter.guild_id, inter.author.id)
+        user = await self.bot.db.create_or_get_user(id=inter.author.id)
+        yens = await get_yen_balance(self.bot.client, inter.guild_id, inter.author.id)
 
         await inter.edit_original_message(
-            components=profile_exchange_menu(user, yens.total), 
+            components=profile_exchange_menu(user, yens),
             flags=disnake.MessageFlags(is_components_v2=True)
         )
 
@@ -61,9 +62,9 @@ class ExchangeListener(commands.Cog):
             )
 
         info = self.bot.conf.exchange_info["yens_to_quartz"]
-        balance = await self.bot.client.get_user_balance(inter.guild_id, inter.author.id)
+        balance = await get_yen_balance(self.bot.client, inter.guild_id, inter.author.id)
 
-        if balance.total < info["yen"]: 
+        if balance < info["yen"]: 
             return await inter.send(
                 translate("no_money_error", inter.locale), 
                 ephemeral=True, 
@@ -71,11 +72,11 @@ class ExchangeListener(commands.Cog):
         
         await self.bot.db.update_user_money(inter.author.id, info['quartz_type'], +info['quartz'])
 
-        user = await self.bot.db.get_user(inter.author.id)
+        user = await self.bot.db.create_or_get_user(id=inter.author.id)
         balance = await self.bot.client.update_user_balance(inter.guild_id, inter.author.id, bank=-info["yen"])
 
         await inter.edit_original_message(
-            components=profile_exchange_menu(user, balance.total), 
+            components=profile_exchange_menu(user, balance.total),
             flags=disnake.MessageFlags(is_components_v2=True)
         )
 
@@ -97,8 +98,8 @@ class ExchangeListener(commands.Cog):
 
         quartz_type = self.types[callback.value_id]
         value = self.bot.conf.exchange_info["quartz_to_yens"][quartz_type]
-        balance = await self.bot.client.get_user_balance(inter.guild_id, inter.author.id)
-        user = await self.bot.db.get_user(inter.author.id)
+        balance = await get_yen_balance(self.bot.client, inter.guild_id, inter.author.id)
+        user = await self.bot.db.create_or_get_user(id=inter.author.id)
 
         if getattr(user, quartz_type) < 1: 
             return await inter.send(
@@ -108,12 +109,12 @@ class ExchangeListener(commands.Cog):
         
         await self.bot.db.update_user_money(inter.author.id, quartz_type, -1)
 
-        user = await self.bot.db.get_user(inter.author.id)
+        user = await self.bot.db.create_or_get_user(id=inter.author.id)
 
         balance = await self.bot.client.update_user_balance(inter.guild_id, inter.author.id, bank=+value)
 
         await inter.edit_original_message(
-            components=profile_exchange_menu(user, balance.total), 
+            components=profile_exchange_menu(user, balance.total),
             flags=disnake.MessageFlags(is_components_v2=True)
         )
 
@@ -137,7 +138,7 @@ class ExchangeListener(commands.Cog):
         exchange_info = self.bot.conf.exchange_info['quartz_to_quartz']
         value = exchange_info[quartz_type]
         
-        user = await self.bot.db.get_user(inter.author.id)
+        user = await self.bot.db.create_or_get_user(id=inter.author.id)
 
         if getattr(user, quartz_type) < 1: 
             return await inter.send(
@@ -148,7 +149,7 @@ class ExchangeListener(commands.Cog):
         await self.bot.db.update_user_money(inter.author.id, quartz_type, -1)
         await self.bot.db.update_user_money(inter.author.id, "quartz", +int(value))
 
-        user = await self.bot.db.get_user(inter.author.id) 
+        user = await self.bot.db.create_or_get_user(id=inter.author.id)
 
         balance = await self.bot.client.update_user_balance(inter.guild_id, inter.author.id, bank=+value)
         banner = await servants_image_generate(user.servants, user.banner_id)

@@ -22,7 +22,7 @@ def profile_template(
     is_author: bool,
     user: User,
     yens: int, 
-    locale: object = None,
+    locale: Locale | str | None = None,
 ) -> ui.UIComponent:
     return [
         ui.Container(
@@ -51,7 +51,7 @@ def profile_template(
             ui.Section(
                 ui.TextDisplay(f"{yens:,}💴"),
                 accessory=ui.Button(
-                    label="Перевод валют", 
+                    label=translate("profile_exchange_button", locale),
                     custom_id=f"exchange_money_menu:{user.id}", 
                     disabled=not is_author, 
                 )
@@ -66,17 +66,22 @@ def profile_template(
             ui.Separator(),
             *([ui.ActionRow(
                 ui.Button(
-                    label="Управление слугами",
+                    label=translate("profile_characters_button", locale),
+                    style=ButtonStyle.green,
+                    custom_id=f"character_menu:{user.id}",
+                ),
+                ui.Button(
+                    label=translate("profile_servants_button", locale),
                     style=ButtonStyle.primary,
                     custom_id=f"servants_control:{user.id}",
                 ),
                 ui.Button(
-                    label="Редактор профиля",
+                    label=translate("profile_edit_button", locale),
                     style=ButtonStyle.danger,
                     custom_id=f"profile_control:{user.id}",
                 ),
                 ui.Button(
-                    label="Инвентарь",
+                    label=translate("profile_inventory_button", locale),
                     style=ButtonStyle.secondary,
                     custom_id=f"inventory:{user.id}",
                 ),
@@ -93,7 +98,7 @@ def profile_controle_template(user: User, locale: Locale) -> ui.UIComponent:
             ui.Section(
                 ui.TextDisplay(translate("banner", locale)), 
                 accessory=ui.Button(
-                    label="Изменить", 
+                    label=translate("profile_change_button", locale),
                     style=ButtonStyle.secondary,
                     custom_id=f"edit_banner:{user.id}", 
                 )
@@ -105,7 +110,10 @@ def profile_controle_template(user: User, locale: Locale) -> ui.UIComponent:
             ui.Section(
                 ui.TextDisplay(translate("inkognito", locale)), 
                 accessory=ui.Button(
-                    label="Включено" if user.is_inkognito else "Выключено", 
+                    label=translate(
+                        "profile_enabled_button" if user.is_inkognito else "profile_disabled_button",
+                        locale,
+                    ),
                     style=ButtonStyle.success if user.is_inkognito else ButtonStyle.danger,
                     custom_id=f"edit_inkognito:{user.id}", 
                 )
@@ -113,7 +121,12 @@ def profile_controle_template(user: User, locale: Locale) -> ui.UIComponent:
         )
     ] 
 
-def profile_banner_choice_template(author_id: int, message_id: int, banner_id: int) -> ui.UIComponent: 
+def profile_banner_choice_template(
+    author_id: int,
+    message_id: int,
+    banner_id: int,
+    locale: Locale | str | None = None,
+) -> ui.UIComponent:
     previous_id = (banner_id - 1) % _total_banners
     next_id = (banner_id + 1) % _total_banners
 
@@ -128,7 +141,7 @@ def profile_banner_choice_template(author_id: int, message_id: int, banner_id: i
                     custom_id=f"banner_choice:{author_id}:{previous_id}", 
                 ), 
                 ui.Button(
-                    label="Принять", 
+                    label=translate("profile_banner_accept_button", locale),
                     custom_id=f"banner_choice_accept:{author_id}:{banner_id}", 
                 ), 
                 ui.Button(
@@ -140,7 +153,7 @@ def profile_banner_choice_template(author_id: int, message_id: int, banner_id: i
     ]
 
 
-def profile_exchange_menu(user: User, yens: int) -> ui.UIComponent: 
+def profile_exchange_menu(user: User, yens: int) -> ui.UIComponent:
     emojis = conf.quartz_emojis
     yens_to_quartz = conf.exchange_info['yens_to_quartz']
     quartz_to_yens = conf.exchange_info['quartz_to_yens']

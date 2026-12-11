@@ -119,7 +119,7 @@ class editMemberQuartzListener(commands.Cog):
             ephemeral=True,
         )
         await inter.message.edit(
-            components=edit_member_quartz_template(inter.author.id), 
+            components=edit_member_quartz_template(inter.author.id, inter.locale),
             flags=disnake.MessageFlags(is_components_v2=True)
         )
         del self.data[str(inter.message.id)]

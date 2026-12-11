@@ -33,13 +33,13 @@ def inventory_menu_template(user: User, page_id: int, locale: Locale) -> ui.UICo
                 ), 
                 ui.ActionRow(
                     ui.Button(
-                        label="Использовать", 
+                        label=translate("inventory_use_button", locale),
                         style=ButtonStyle.secondary, 
                         custom_id=f"use_item:{user.id}:{i.id}",  
                         disabled=True, 
                     ), 
                     ui.Button(
-                        label="Выкинуть", 
+                        label=translate("inventory_drop_button", locale),
                         style=ButtonStyle.danger, 
                         custom_id=f"drop_item:{user.id}:{i.id}", 
                         disabled=True, 

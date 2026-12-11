@@ -3,6 +3,7 @@ from bot import Bot
 from disnake.ext import commands
 
 from utils.imgen import servants_image_generate
+from utils.economy import get_yen_balance
 from utils.injections import (
     Callback,
     callback_data_injection,
@@ -32,12 +33,12 @@ class BackToProfileListener(commands.Cog):
                 ephemeral=True,
             )
 
-        user = await self.bot.db.get_user(inter.author.id)
+        user = await self.bot.db.create_or_get_user(id=inter.author.id)
         banner = await servants_image_generate(user.servants, user.banner_id)
-        yens = await self.bot.client.get_user_balance(inter.guild_id, user.id)
+        yens = await get_yen_balance(self.bot.client, inter.guild_id, user.id)
         await inter.edit_original_message(
             file=banner,
-            components=profile_template(True, user, yens.total, locale=inter.locale),
+            components=profile_template(True, user, yens, locale=inter.locale),
             flags=disnake.MessageFlags(is_components_v2=True, ephemeral=user.is_inkognito),
         )
 

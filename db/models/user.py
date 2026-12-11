@@ -7,6 +7,7 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 if TYPE_CHECKING: 
     from .servant_slot import ServantSlot
     from .inventory_slot import InventorySlot
+    from .character import Character
 
 
 class User(BaseModel):   
@@ -31,6 +32,12 @@ class User(BaseModel):
     inventory: Mapped[List["InventorySlot"]] = relationship(
         "InventorySlot", 
         back_populates="user", 
+        cascade="all, delete-orphan",
+        lazy="selectin",
+    )
+    characters: Mapped[List["Character"]] = relationship(
+        "Character",
+        back_populates="user",
         cascade="all, delete-orphan",
         lazy="selectin",
     )

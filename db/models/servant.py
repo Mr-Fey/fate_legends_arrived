@@ -2,7 +2,7 @@ import sqlalchemy as sa
 from .base import BaseModel
 
 from typing import List, Optional
-from math import sqrt, log10
+from math import log10
 
 from settings import conf
 from utils.enums import ServantRarity

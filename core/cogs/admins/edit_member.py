@@ -27,7 +27,7 @@ class EditMembedCog(commands.Cog):
         await inter.response.defer()
 
         await inter.send(
-            components=edit_member_quartz_template(inter.author.id), 
+            components=edit_member_quartz_template(inter.author.id, inter.locale),
             flags=disnake.MessageFlags(is_components_v2=True)
         )
 
@@ -46,7 +46,7 @@ class EditMembedCog(commands.Cog):
         servants = {c.name: c.id for c in pre_servants}
 
         await inter.send(
-            components=edit_member_servant_template(inter.author.id, servants),
+            components=edit_member_servant_template(inter.author.id, servants, inter.locale),
             flags=disnake.MessageFlags(is_components_v2=True),
         )
 

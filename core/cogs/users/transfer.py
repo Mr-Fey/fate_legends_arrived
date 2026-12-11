@@ -41,6 +41,12 @@ class TransferCog(commands.Cog):
             description=Localised("Optional comment, that you want show with transfer notify", key="transfer_servant_comment_description")
         )
     ): 
+        if mbr.bot:
+            return await inter.response.send_message(
+                translate("bots_not_allowed_error", inter.locale),
+                ephemeral=True,
+            )
+
         await inter.response.defer(ephemeral=True)
 
         if mbr.id == inter.author.id: 
@@ -102,7 +108,7 @@ class TransferCog(commands.Cog):
         inter: disnake.AppCmdInter, 
         input: str, 
     ): 
-        user = await self.bot.db.get_user(inter.author.id)
+        user = await self.bot.db.create_or_get_user(id=inter.author.id)
         return member_servants(inter, input, user)
 
 def setup(bot: Bot) -> None:

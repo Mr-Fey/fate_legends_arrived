@@ -37,6 +37,11 @@ class EditProfile(commands.Cog):
 
         is_inkognito = inter.component.style == disnake.ButtonStyle.success
         user = await self.bot.db.update_user_profile_data(callback.author_id, inkognito=not is_inkognito)
+        if user is None:
+            return await inter.send(
+                translate("unknown_error", inter.locale),
+                ephemeral=True,
+            )
 
         await inter.edit_original_message(
             files=inter.message.attachments, 
@@ -64,7 +69,12 @@ class EditProfile(commands.Cog):
 
         await inter.send(
             file=banner,
-            components=profile_banner_choice_template(callback.author_id, inter.message.id, 1),
+            components=profile_banner_choice_template(
+                callback.author_id,
+                inter.message.id,
+                1,
+                inter.locale,
+            ),
             flags=disnake.MessageFlags(is_components_v2=True, ephemeral=True)
         )
 
@@ -89,6 +99,7 @@ class EditProfile(commands.Cog):
                 callback.author_id,
                 message_id,
                 callback.value_id,
+                inter.locale,
             ),
             flags=disnake.MessageFlags(is_components_v2=True, ephemeral=True),
         )
@@ -111,6 +122,11 @@ class EditProfile(commands.Cog):
             user_id=callback.author_id,
             banner_id=callback.value_id,
         )
+        if user is None:
+            return await inter.response.send_message(
+                translate("unknown_error", inter.locale),
+                ephemeral=True,
+            )
 
         try: 
             await inter.delete_original_message()

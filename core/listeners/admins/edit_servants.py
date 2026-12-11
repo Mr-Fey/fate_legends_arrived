@@ -119,7 +119,7 @@ class editMemberServantListener(commands.Cog):
             ephemeral=True,
         )
         await inter.message.edit(
-            components=edit_member_servant_template(inter.author.id, servants), 
+            components=edit_member_servant_template(inter.author.id, servants, inter.locale),
             flags=disnake.MessageFlags(is_components_v2=True)
         )
 

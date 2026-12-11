@@ -31,7 +31,7 @@ class InventoryMenuListener(commands.Cog):
                 ephemeral=True,
             )
 
-        user = await self.bot.db.get_user(inter.author.id)
+        user = await self.bot.db.create_or_get_user(id=inter.author.id)
         if not user.inventory_items: 
             return await inter.send(
                 translate("no_items_in_inventory", inter.locale), 

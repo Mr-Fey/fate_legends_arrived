@@ -32,7 +32,7 @@ class ServantControlMenuListener(commands.Cog):
                 ephemeral=True,
             )
 
-        user = await self.bot.db.get_user(inter.author.id)
+        user = await self.bot.db.create_or_get_user(id=inter.author.id)
         banner = await servants_image_generate(user.servants, user.banner_id)
 
         await inter.edit_original_message(

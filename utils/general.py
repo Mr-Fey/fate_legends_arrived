@@ -29,7 +29,7 @@ async def summon_servant(
         )
 
     await inter.edit_original_message(
-        components=summon_servant_template(user),
+        components=summon_servant_template(user, inter.locale),
         flags=disnake.MessageFlags(is_components_v2=True),
     )
 
@@ -69,6 +69,6 @@ async def summon_servant(
     await self.bot.db.update_user_money(user_id=user.id, type=conf.quartz_types.get(quartz_type, 'quartz'), delta=-1)
     await asyncio.sleep(4)
     await inter.edit_original_message(
-        components=summon_servant_result_template(user.id, result),
+        components=summon_servant_result_template(user.id, result, locale=inter.locale),
         flags=disnake.MessageFlags(is_components_v2=True),
     )

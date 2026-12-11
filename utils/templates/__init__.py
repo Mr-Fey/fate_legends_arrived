@@ -20,6 +20,12 @@ from .edit import (
 from .inventory import (
     inventory_menu_template,
 )
+from .character import (
+    characters_menu_template,
+    character_profile_template,
+    character_upgrade_template,
+    character_recycle_servant_template,
+)
 
 
 __all__ = (
@@ -38,6 +44,12 @@ __all__ = (
 
     #inventory templates
     "inventory_menu_template",
+
+    #character templates
+    "characters_menu_template",
+    "character_profile_template",
+    "character_upgrade_template",
+    "character_recycle_servant_template",
 
     #servants templates
     "servant_control_template",

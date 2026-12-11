@@ -32,7 +32,7 @@ class EditProfileMenu(commands.Cog):
                 ephemeral=True,
             )
 
-        user = await self.bot.db.get_user(callback.author_id)
+        user = await self.bot.db.create_or_get_user(id=callback.author_id)
         banner = disnake.File(_backgrounds_path / f"background_{user.banner_id}.png", "background.png")
 
         await inter.edit_original_message(

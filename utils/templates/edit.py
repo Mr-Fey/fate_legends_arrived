@@ -6,8 +6,14 @@ from disnake import (
     MediaGalleryItem,
 )
 
+from utils.localization import translate
 
-def edit_member_servant_template(author_id: int, servants: dict[str, int]) -> ui.UIComponent:
+
+def edit_member_servant_template(
+    author_id: int,
+    servants: dict[str, int],
+    locale: Locale | str | None = None,
+) -> ui.UIComponent:
     return [
         ui.Container(
             ui.TextDisplay("Выберите пользователя:"),
@@ -51,7 +57,7 @@ def edit_member_servant_template(author_id: int, servants: dict[str, int]) -> ui
             ui.Separator(),
             ui.ActionRow(
                 ui.Button(
-                    label="Подтвердить", 
+                    label=translate("confirm_button", locale),
                     custom_id=f"edit_member_servant_confirm:{author_id}",
                     style=ButtonStyle.primary, 
                 )
@@ -60,7 +66,10 @@ def edit_member_servant_template(author_id: int, servants: dict[str, int]) -> ui
     ]
 
 
-def edit_member_quartz_template(author_id: int) -> ui.UIComponent: 
+def edit_member_quartz_template(
+    author_id: int,
+    locale: Locale | str | None = None,
+) -> ui.UIComponent:
     return [
         ui.Container(
             ui.TextDisplay("Выберите пользователя:"),
@@ -113,7 +122,7 @@ def edit_member_quartz_template(author_id: int) -> ui.UIComponent:
             ui.Separator(),
             ui.ActionRow(
                 ui.Button(
-                    label="Подтвердить", 
+                    label=translate("confirm_button", locale),
                     custom_id=f"edit_member_quartz_confirm:{author_id}", 
                     style=ButtonStyle.primary, 
                 )

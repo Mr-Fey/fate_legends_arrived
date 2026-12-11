@@ -51,5 +51,138 @@
         "quartz": "<:CK:1543612668005580890>", 
         "negative_quartz": "<:Negative:1545463179692216503>", 
         "gold_quartz": "<:Gold:1545463258838868098>"
+    },
+    "character_settings": {
+        "races": {
+            "undead": {
+                "value": "Нежить",
+                "labels": {"en-US": "Undead", "ru": "Нежить", "uk": "Нежить"}
+            },
+            "mage": {
+                "value": "Маг",
+                "labels": {"en-US": "Mage", "ru": "Маг", "uk": "Маг"}
+            },
+            "civilian": {
+                "value": "Гражданский",
+                "labels": {"en-US": "Civilian", "ru": "Гражданский", "uk": "Цивільний"}
+            },
+            "apostle": {
+                "value": "Апостол",
+                "labels": {"en-US": "Apostle", "ru": "Апостол", "uk": "Апостол"}
+            },
+            "servant": {
+                "value": "Слуга",
+                "labels": {"en-US": "Servant", "ru": "Слуга", "uk": "Слуга"}
+            }
+        },
+        "ranks_standard": [
+            "F", "E", "D", "C", "B-", "B", "B+", "A-", "A",
+            "A+", "A++", "S-", "S", "S+", "EX"
+        ],
+        "rank_experience_thresholds": {
+            "F": 60,
+            "E": 100,
+            "D": 160,
+            "C": 200,
+            "B-": 200,
+            "B": 220,
+            "B+": 300,
+            "A-": 320,
+            "A": 350,
+            "A+": 370,
+            "A++": 404,
+            "S-": 444,
+            "S": 480,
+            "S+": null
+        },
+        "servant_recycling_experience": {
+            "Assassin": 20,
+            "Caster": 25,
+            "Berserker": 28,
+            "Lancer": 30,
+            "Rider": 33,
+            "Archer": 45,
+            "Saber": 60,
+            "Foreigner": 70,
+            "Shielder": 80,
+            "Pretender": 90,
+            "Alter Ego": 110,
+            "Ruler": 130,
+            "Avenger": 180,
+            "Beast": 220,
+            "Moon Cancer": 260,
+            "Grand Rider": 300,
+            "Grand Shielder": 300,
+            "Grand Lancer": 320,
+            "Grand Assassin": 340,
+            "Grand Berserker": 360,
+            "Grand Saber": 380,
+            "Grand Archer": 420,
+            "Grand Ruler": 460,
+            "Grand Caster": 500
+        },
+        "grail_item_name": "Грааль",
+        "default_rank_bonus": 0,
+        "default_experience": 0,
+        "default_next_rank_experience": 60,
+        "ability_page_size": 3,
+        "classes": {
+            "Mage": {
+                "race": "Маг",
+                "has_hard_caps": true,
+                "stats": [
+                    {"name": "Strength", "description_key": "character_stat_desc_strength_mage"},
+                    {"name": "Magic_Chains", "description_key": "character_stat_desc_magic_chains"},
+                    {"name": "Mana", "description_key": "character_stat_desc_mana_mage"},
+                    {"name": "Agility", "description_key": "character_stat_desc_agility_mage"},
+                    {"name": "Endurance", "description_key": "character_stat_desc_endurance_mage"}
+                ]
+            },
+            "Apostle": {
+                "race": "Апостол",
+                "has_hard_caps": true,
+                "stats": [
+                    {"name": "Strength", "description_key": "character_stat_desc_strength_apostle"},
+                    {"name": "Agility", "description_key": "character_stat_desc_agility_apostle"},
+                    {"name": "Endurance", "description_key": "character_stat_desc_endurance_apostle"},
+                    {"name": "Blood", "description_key": "character_stat_desc_blood"},
+                    {"name": "Willpower", "description_key": "character_stat_desc_willpower"},
+                    {"name": "Idea_Blood", "description_key": "character_stat_desc_idea_blood"}
+                ]
+            },
+            "Undead": {
+                "race": "Нежить",
+                "has_hard_caps": false,
+                "stats": [
+                    {"name": "Condition", "description_key": "character_stat_desc_condition"},
+                    {"name": "Endurance", "description_key": "character_stat_desc_endurance_undead"},
+                    {"name": "Intelligence", "description_key": "character_stat_desc_intelligence"},
+                    {"name": "Mana", "description_key": "character_stat_desc_mana_undead"}
+                ]
+            },
+            "Civilian": {
+                "race": "Гражданский",
+                "has_hard_caps": false,
+                "stats": [
+                    {"name": "Strength", "description_key": "character_stat_desc_strength_civilian"},
+                    {"name": "Endurance", "description_key": "character_stat_desc_endurance_civilian"},
+                    {"name": "Agility", "description_key": "character_stat_desc_agility_civilian"},
+                    {"name": "Lucky", "description_key": "character_stat_desc_lucky"},
+                    {"name": "Health", "description_key": "character_stat_desc_health"},
+                    {"name": "Will", "description_key": "character_stat_desc_will"}
+                ]
+            },
+            "Servant": {
+                "race": "Слуга",
+                "has_hard_caps": false,
+                "stats": [
+                    {"name": "Strength", "description_key": "character_stat_desc_strength_servant"},
+                    {"name": "Endurance", "description_key": "character_stat_desc_endurance_servant"},
+                    {"name": "Agility", "description_key": "character_stat_desc_agility_servant"},
+                    {"name": "Mana", "description_key": "character_stat_desc_mana_servant"},
+                    {"name": "Noble_Phantasm", "description_key": "character_stat_desc_noble_phantasm"}
+                ]
+            }
+        }
     }
 } 

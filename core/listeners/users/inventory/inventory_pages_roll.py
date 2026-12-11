@@ -6,6 +6,7 @@ from utils.templates import (
     profile_template,
     inventory_menu_template,
 )
+from utils.economy import get_yen_balance
 from utils.localization import translate
 from utils.injections import (
     Callback,
@@ -34,15 +35,19 @@ class InventoryPagesRollListener(commands.Cog):
                 ephemeral=True,
             )
 
-        user = await self.bot.db.get_user(inter.author.id)
+        user = await self.bot.db.create_or_get_user(id=inter.author.id)
         if not user.inventory_items: 
-            balance = await self.bot.client.get_user_balance(inter.guild_id, inter.author.id)
+            balance = await get_yen_balance(
+                self.bot.client,
+                inter.guild_id,
+                inter.author.id,
+            )
             await inter.send(
                 translate("no_items_in_inventory", inter.locale), 
                 ephemeral=True, 
             )
             return await inter.edit_original_message(
-                components=profile_template(True, user, balance.total, inter.locale), 
+                components=profile_template(True, user, balance, inter.locale), 
                 flags=disnake.MessageFlags(is_components_v2=True), 
             )
 

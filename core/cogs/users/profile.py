@@ -1,11 +1,11 @@
 import disnake
 from bot import Bot
-from db.models import User
 
 from disnake.ext import commands
 from disnake.i18n import Localised
 
 from utils.imgen import servants_image_generate
+from utils.economy import get_yen_balance
 from utils.localization import translate
 from utils.templates import profile_template
 
@@ -21,13 +21,18 @@ class ProfileCog(commands.Cog):
     async def profile(
         self,
         inter: disnake.AppCmdInter,
-        user: User, #Чисто для injection
         member: disnake.Member = commands.Param(
             default=lambda inter: inter.author,
             description=Localised("View member's profile", key="profile_member_description"),
         ),
     ):
-        profile_user = await self.bot.db.get_user(member.id)
+        if member.bot:
+            return await inter.response.send_message(
+                translate("bots_not_allowed_error", inter.locale),
+                ephemeral=True,
+            )
+
+        profile_user = await self.bot.db.create_or_get_user(id=member.id, quartz=1)
         is_author = inter.author.id == member.id
 
         await inter.response.defer(ephemeral=profile_user.is_inkognito)
@@ -39,11 +44,15 @@ class ProfileCog(commands.Cog):
             )
 
         banner = await servants_image_generate(profile_user.servants, profile_user.banner_id)
-        yens = await self.bot.client.get_user_balance(inter.guild_id, profile_user.id)
+        yens = await get_yen_balance(
+            self.bot.client,
+            inter.guild_id,
+            profile_user.id,
+        )
 
         await inter.send(
             file=banner, 
-            components=profile_template(is_author, profile_user, yens.total, inter.locale),
+            components=profile_template(is_author, profile_user, yens, inter.locale),
             flags=disnake.MessageFlags(is_components_v2=True, ephemeral=profile_user.is_inkognito),
         )
 

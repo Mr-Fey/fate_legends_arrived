@@ -32,9 +32,9 @@ class SummonServantListener(commands.Cog):
                 ephemeral=True,
             )
 
-        user = await self.bot.db.get_user(inter.author.id)
+        user = await self.bot.db.create_or_get_user(id=inter.author.id)
         await inter.send(
-            components=summon_servant_menu_template(user),
+            components=summon_servant_menu_template(user, inter.locale),
             flags=disnake.MessageFlags(is_components_v2=True),
             ephemeral=user.is_inkognito,
         )

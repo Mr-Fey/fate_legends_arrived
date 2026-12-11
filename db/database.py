@@ -13,7 +13,7 @@ from settings import settings
 _log = logging.getLogger(name=__name__)
 
 
-class Database(UserRepo, ItemRepo, ServantRepo):
+class Database(UserRepo, ItemRepo, ServantRepo, CharacterRepo):
     def __init__(self) -> None:
         self.engine = create_async_engine(
             settings.db_url,

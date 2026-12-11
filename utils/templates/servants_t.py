@@ -9,7 +9,7 @@ from ._general import back_to_profile_button, servant_info_select, quote
 
 def servant_control_template(
     user: User,
-    locale: Locale = None,
+    locale: Locale | str | None = None,
 ) -> ui.UIComponent:
     return [
         ui.Container(
@@ -27,18 +27,18 @@ def servant_control_template(
             *([servant_info_select(user)]) if user.len_servants else (),
             ui.ActionRow(
                 ui.Button(
-                    label="Призвать нового слугу",
+                    label=translate("servants_summon_button", locale),
                     style=ButtonStyle.primary,
                     custom_id=f"summon_servant:{user.id}",
                 ),
                 ui.Button(
-                    label="Рассееть слугу",
+                    label=translate("servants_disperse_button", locale),
                     style=ButtonStyle.danger,
                     custom_id=f"sell_servant_menu:{user.id}",
                     disabled=True,
                 ),
                 ui.Button(
-                    label="Прокачать слугу",
+                    label=translate("servants_upgrade_button", locale),
                     style=ButtonStyle.secondary,
                     custom_id=f"upgrade_servant_menu:{user.id}",
                     disabled=True,
@@ -71,7 +71,10 @@ def servant_info_template(servant: Servant) -> ui.UIComponent:
     ]
 
 
-def summon_servant_menu_template(user: User) -> ui.UIComponent:
+def summon_servant_menu_template(
+    user: User,
+    locale: Locale | str | None = None,
+) -> ui.UIComponent:
     return [
         ui.Container(
             back_to_profile_button(user.id),
@@ -83,17 +86,17 @@ def summon_servant_menu_template(user: User) -> ui.UIComponent:
             ui.TextDisplay(f"### - {quote()}"),
             ui.ActionRow(
                 ui.Button(
-                    label=f"Обычный ({user.quartz})",
+                    label=translate("summon_common_button", locale, amount=user.quartz),
                     custom_id=f"common_summon:{user.id}",
                     style=ButtonStyle.secondary,
                 ),
                 ui.Button(
-                    label=f"Редкий ({user.negative_quartz})",
+                    label=translate("summon_rare_button", locale, amount=user.negative_quartz),
                     custom_id=f"negative_summon:{user.id}",
                     style=ButtonStyle.secondary,
                 ),
                 ui.Button(
-                    label=f"Легендарный ({user.gold_quartz})",
+                    label=translate("summon_legendary_button", locale, amount=user.gold_quartz),
                     custom_id=f"gold_summon:{user.id}",
                     style=ButtonStyle.secondary,
                 ),
@@ -102,7 +105,10 @@ def summon_servant_menu_template(user: User) -> ui.UIComponent:
     ]
 
 
-def summon_servant_template(user: User) -> ui.UIComponent:
+def summon_servant_template(
+    user: User,
+    locale: Locale | str | None = None,
+) -> ui.UIComponent:
     return [
         ui.Container(
             ui.MediaGallery(
@@ -113,19 +119,19 @@ def summon_servant_template(user: User) -> ui.UIComponent:
             ui.TextDisplay(f"### - {quote()}"),
             ui.ActionRow(
                 ui.Button(
-                    label=f"Обычный ({user.quartz})",
+                    label=translate("summon_common_button", locale, amount=user.quartz),
                     custom_id=f"common_summon:{user.id}",
                     style=ButtonStyle.secondary,
                     disabled=True,
                 ),
                 ui.Button(
-                    label=f"Редкий ({user.negative_quartz})",
+                    label=translate("summon_rare_button", locale, amount=user.negative_quartz),
                     custom_id=f"negative_summon:{user.id}",
                     style=ButtonStyle.secondary,
                     disabled=True,
                 ),
                 ui.Button(
-                    label=f"Легендарный ({user.gold_quartz})",
+                    label=translate("summon_legendary_button", locale, amount=user.gold_quartz),
                     custom_id=f"gold_summon:{user.id}",
                     style=ButtonStyle.secondary,
                     disabled=True,
@@ -139,6 +145,7 @@ def summon_servant_result_template(
     author_id: int,
     result: Result,
     description: str = None, 
+    locale: Locale | str | None = None,
 ) -> ui.UIComponent:
     if result.type == "servant":
         servant = result.servant
@@ -162,12 +169,12 @@ def summon_servant_result_template(
                 [
                     ui.ActionRow(
                         ui.Button(
-                            label="Принять слугу", 
+                            label=translate("summon_accept_button", locale),
                             style=ButtonStyle.green, 
                             custom_id=f"save_servant:{author_id}:{servant.id}", 
                         ), 
                         ui.Button(
-                            label=f"Рассеить слугу ({servant.price})", 
+                            label=translate("summon_disperse_button", locale, price=servant.price),
                             style=ButtonStyle.danger, 
                             custom_id=f"sell_servant:{author_id}:{servant.id}", 
                         )
@@ -177,7 +184,7 @@ def summon_servant_result_template(
 
             ui.ActionRow(
                 ui.Button(
-                    label="Новая попытка", 
+                    label=translate("summon_retry_button", locale),
                     style=ButtonStyle.secondary, 
                     custom_id=f"summon_servant:{author_id}"
                 )
@@ -190,8 +197,12 @@ def summon_servant_final_template(
     author_id: int,
     servant: Servant,
     is_saved: bool = True,
+    locale: Locale | str | None = None,
 ) -> ui.UIComponent:
-    text = "сохранен" if is_saved else "рассеен"
+    text = translate(
+        "summon_saved_status" if is_saved else "summon_dispersed_status",
+        locale,
+    )
     return [
         ui.Container(
             ui.Section(
@@ -200,7 +211,7 @@ def summon_servant_final_template(
             ),
             ui.ActionRow(
                 ui.Button(
-                    label="Новая попытка", 
+                    label=translate("summon_retry_button", locale),
                     style=ButtonStyle.secondary, 
                     custom_id=f"summon_servant:{author_id}"
                 )

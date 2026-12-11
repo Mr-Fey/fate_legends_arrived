@@ -38,6 +38,7 @@ class Conf(BaseSettings):
     servant_chances: dict[str, float]
     quartz_types: dict[str, str]
     quartz_emojis: dict[str, str]
+    character_settings: dict[str, Any]
 
     @classmethod
     def settings_customise_sources(
