@@ -100,6 +100,8 @@
     "character_favorite_button": "В избранное",
     "character_unfavorite_button": "Избранное",
     "character_back_button": "Назад",
+    "character_stats_view_button": "Характеристики",
+    "character_abilities_view_button": "Способности",
     "character_filter_favorites": "Избранное",
     "character_filter_all": "Все",
     "character_no_abilities": "Способности не найдены.",

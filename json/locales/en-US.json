@@ -100,6 +100,8 @@
     "character_favorite_button": "Add favorite",
     "character_unfavorite_button": "Favorited",
     "character_back_button": "Back",
+    "character_stats_view_button": "Characteristics",
+    "character_abilities_view_button": "Abilities",
     "character_filter_favorites": "Favorites",
     "character_filter_all": "All",
     "character_no_abilities": "No abilities found.",

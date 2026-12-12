@@ -131,6 +131,56 @@ class CharacterMenuListener(commands.Cog):
                     page,
                     favorites_only,
                     inter.locale,
+                    show_abilities=True,
+                ),
+                flags=disnake.MessageFlags(is_components_v2=True),
+            )
+
+    @commands.Cog.listener(name="on_button_click")
+    @custom_id_check("character_stats_page")
+    async def character_stats_page(
+        self,
+        inter: disnake.MessageInteraction,
+    ) -> None:
+        await inter.response.defer(ephemeral=True)
+        parts = inter.data.custom_id.split(":")
+        user_id = int(parts[1])
+        character_index = int(parts[2])
+        page = int(parts[3])
+        if not await self.ensure_author(inter, user_id):
+            return
+
+        character = await self.bot.db.get_user_character(user_id, character_index)
+        if character is not None:
+            await inter.edit_original_message(
+                components=character_profile_template(
+                    character,
+                    locale=inter.locale,
+                    stats_page=page,
+                ),
+                flags=disnake.MessageFlags(is_components_v2=True),
+            )
+
+    @commands.Cog.listener(name="on_button_click")
+    @custom_id_check("character_abilities_view")
+    async def character_abilities_view(
+        self,
+        inter: disnake.MessageInteraction,
+    ) -> None:
+        await inter.response.defer(ephemeral=True)
+        parts = inter.data.custom_id.split(":")
+        user_id = int(parts[1])
+        character_index = int(parts[2])
+        if not await self.ensure_author(inter, user_id):
+            return
+
+        character = await self.bot.db.get_user_character(user_id, character_index)
+        if character is not None:
+            await inter.edit_original_message(
+                components=character_profile_template(
+                    character,
+                    locale=inter.locale,
+                    show_abilities=True,
                 ),
                 flags=disnake.MessageFlags(is_components_v2=True),
             )
@@ -156,6 +206,7 @@ class CharacterMenuListener(commands.Cog):
                     character,
                     favorites_only=favorites_only,
                     locale=inter.locale,
+                    show_abilities=True,
                 ),
                 flags=disnake.MessageFlags(is_components_v2=True),
             )
@@ -430,7 +481,11 @@ class CharacterMenuListener(commands.Cog):
         )
         if character is not None:
             await inter.edit_original_message(
-                components=character_profile_template(character, locale=inter.locale),
+                components=character_profile_template(
+                    character,
+                    locale=inter.locale,
+                    show_abilities=True,
+                ),
                 flags=disnake.MessageFlags(is_components_v2=True),
             )
 
